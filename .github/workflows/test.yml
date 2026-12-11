@@ -1,5 +1,11 @@
 name: test
 on: [push, pull_request]
+
+# Build, lint and test only. The self-test step below is gated on
+# github.owner == 'btwrk' and never runs here, so no write access is needed.
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
